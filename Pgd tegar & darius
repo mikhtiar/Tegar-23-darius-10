@@ -1,0 +1,113 @@
+<?php
+$kondisi_tas = "sebagian buku";
+$kegiatan = "pergi ke sekolah";
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kondisi Tas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            color: #333;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+<h2>1. Dua Kondisi</h2>
+<?php
+if ($kondisi_tas != "berisi buku") {
+    echo "Saya memasukkan buku ke dalam tas.";
+}
+?>
+</div>
+
+<div class="card">
+<h2>2. If Else</h2>
+<?php
+if ($kondisi_tas == "berisi buku") {
+    echo "Saya siap pergi ke sekolah.";
+} else {
+    echo "Saya harus memasukkan buku terlebih dahulu.";
+}
+?>
+</div>
+
+<div class="card">
+<h2>3. Banyak Kondisi</h2>
+<?php
+if ($kondisi_tas == "berisi semua buku pelajaran") {
+    echo "Saya siap berangkat ke sekolah.";
+} elseif ($kondisi_tas == "sebagian buku") {
+    echo "Saya menambahkan buku yang kurang.";
+} elseif ($kondisi_tas == "kosong") {
+    echo "Saya memasukkan buku dan alat tulis.";
+} elseif ($kondisi_tas == "terlalu penuh") {
+    echo "Saya mengeluarkan barang yang tidak diperlukan.";
+} elseif ($kondisi_tas == "rusak") {
+    echo "Saya memperbaiki atau mengganti tas.";
+} else {
+    echo "Saya memeriksa isi tas terlebih dahulu.";
+}
+?>
+</div>
+
+<div class="card">
+<h2>4. Nested</h2>
+<?php
+if ($kondisi_tas == "siap") {
+    if ($kegiatan == "pergi ke sekolah") {
+        echo "Saya langsung berangkat.";
+    } elseif ($kegiatan == "belajar di rumah") {
+        echo "Saya mengambil buku dari tas.";
+    }
+} elseif ($kondisi_tas == "belum siap") {
+    if ($kegiatan == "pergi ke sekolah") {
+        echo "Saya menyiapkan buku terlebih dahulu.";
+    } elseif ($kegiatan == "belajar") {
+        echo "Saya mengambil buku yang diperlukan.";
+    }
+} else {
+    echo "Kondisi tas tidak dikenali.";
+}
+?>
+</div>
+
+<div class="card">
+<h2>5. AND</h2>
+<?php
+if ($kondisi_tas == "siap" && $kegiatan == "pergi ke sekolah") {
+    echo "Saya langsung berangkat.";
+} elseif ($kondisi_tas == "belum siap" && $kegiatan == "pergi ke sekolah") {
+    echo "Saya menyiapkan buku terlebih dahulu.";
+}
+?>
+</div>
+
+<div class="card">
+<h2>6. OR</h2>
+<?php
+if ($kondisi_tas == "rusak" || $kondisi_tas == "sobek") {
+    echo "Saya memperbaiki atau mengganti tas.";
+} elseif ($kondisi_tas == "siap" || $kondisi_tas == "sudah diperiksa") {
+    echo "Saya bisa berangkat ke sekolah.";
+}
+?>
+</div>
+
+</body>
+</html>
